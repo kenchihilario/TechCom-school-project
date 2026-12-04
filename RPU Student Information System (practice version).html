@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RPU Student Information System</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9e6df;--panel:#fff;--ink:#1d1d1d;--mute:#666;--line:#b9b3a6;--mar:#6b1a1f;--gold:#d4a017;--stripe:#f7f3ea;--head:#eadfcf;--red:#b01919}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1a19;--panel:#262422;--ink:#e8e4dc;--mute:#a29d93;--line:#4a463f;--mar:#8a2b32;--stripe:#2d2a27;--head:#3a3430;--red:#ff7b7b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1a19;--panel:#262422;--ink:#e8e4dc;--mute:#a29d93;--line:#4a463f;--mar:#8a2b32;--stripe:#2d2a27;--head:#3a3430;--red:#ff7b7b}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.45 Tahoma,Verdana,Arial,sans-serif}
+a{color:var(--mar)}:root[data-theme="dark"] a{color:#e6b455}
+.wrap{max-width:960px;margin:0 auto;background:var(--panel);border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh}
+.banner{background:var(--mar);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
+.crest{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:700 14px Georgia,serif;color:var(--gold);flex-shrink:0}
+.banner h1{margin:0;font:700 17px Georgia,serif;letter-spacing:.3px}.banner small{display:block;opacity:.85;font-size:11px}
+.menu{background:var(--head);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;padding:0 8px}
+.menu a{padding:7px 14px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line)}
+.menu a.on{background:var(--panel);font-weight:700;color:var(--mar);margin-bottom:-1px;border-bottom:1px solid var(--panel)}
+.menu a:hover{background:var(--stripe)}.menu .out{margin-left:auto;border-right:0;border-left:1px solid var(--line)}
+.crumb{padding:6px 16px;color:var(--mute);font-size:12px;border-bottom:1px dotted var(--line)}
+main{padding:14px 16px 24px}
+h2{font:700 15px Georgia,serif;color:var(--mar);margin:0 0 10px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.box{border:1px solid var(--line);margin-bottom:14px}.box>h3{margin:0;padding:5px 10px;background:var(--head);font-size:12px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line)}.box>div{padding:10px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}th{background:var(--head)}tr:nth-child(even) td{background:var(--stripe)}
+td.k{width:150px;background:var(--head)!important;font-weight:700}
+.tw{overflow-x:auto}
+input,select,textarea{font:inherit;padding:4px 6px;border:1px solid var(--mute);background:var(--panel);color:var(--ink);width:100%;max-width:340px}
+label{display:block;font-weight:700;margin:10px 0 3px}
+button.b{font:inherit;padding:5px 16px;border:1px solid #3d0d10;background:var(--mar);color:#fff;cursor:pointer;margin-top:12px}
+button.g{font:inherit;padding:5px 14px;border:1px solid var(--line);background:var(--head);color:var(--ink);cursor:pointer;margin-left:6px}
+.new{color:var(--red);font-weight:700;font-size:11px;margin-left:6px}
+.err{color:var(--red);min-height:18px;margin-top:6px}.ok{border:1px solid #7a9a5a;background:#eef5e4;color:#223;padding:6px 10px;margin-bottom:10px}
+.ann{padding:7px 0;border-bottom:1px dotted var(--line)}.ann a{font-weight:700;cursor:pointer}
+.tabs a{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-bottom:0;margin-right:3px;text-decoration:none;color:var(--ink);background:var(--head);cursor:pointer}
+.tabs a.on{background:var(--panel);font-weight:700;color:var(--mar)}.tabbody{border:1px solid var(--line);padding:10px;margin-top:-1px}
+.foot{padding:10px 16px;color:var(--mute);font-size:11px;border-top:1px solid var(--line)}
+@media(max-width:640px){.menu a{padding:7px 9px}.menu .out{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div>
+<div class="foot">Riverside Polytechnic University, 25 University Avenue, Riverside City. Practice system made for a class project by Kenchi Paul M. Hilario. All records are fictional.<br>Demo login: 2024-05095-MN-0 / hilario123</div></div>
+<script>
+var ID="2024-05095-MN-0",PW="hilario123",user=false,tab="Grades",msg="",openN=null,Q="";
+var N=[{t:"Second Semester Enrollment Schedule",d:"12/03/2026",n:1,b:"Enrollment for the Second Semester opens December 14, 2026. Check your assigned enrollment day under Academic Info before going online."},
+{t:"Library Extended Hours During Exams",d:"12/01/2026",n:1,b:"The library will stay open until 9:00 PM from December 7 to 18. Please bring your school ID."},
+{t:"Scholarship Application Deadline",d:"11/28/2026",n:0,b:"Applications for the Academic Excellence Scholarship closed November 28. Results will be posted here."}];
+var G=[["ENG 101","Technical Communication","3","1.50"],["MAT 102","Calculus I","3","1.75"],["CPE 110","Programming Logic","3","1.25"],["PE 101","Physical Fitness","2","1.00"]];
+var S=[["ENG 101","M W","9:00-10:30 AM","Rm 204"],["MAT 102","T Th","10:30 AM-12:00 PM","Rm 311"],["CPE 110","M W","1:00-2:30 PM","Lab 2"],["PE 101","F","8:00-10:00 AM","Gym"]];
+var R=[{t:"Official Transcript",c:1,s:"Ready for Pickup"}];
+function $(s){return document.querySelector(s)}function go(h){location.hash=h}
+function T(h,r){return '<div class="tw"><table><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+r.map(function(x){return '<tr>'+x.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
+function page(cur,name,inner){
+ var m=[["home","Home"],["announcements","Announcements"],["academic","Academic Info"],["requests","Requests"],["profile","My Profile"]];
+ return '<div class="banner"><div class="crest">RPU</div><div><h1>Riverside Polytechnic University</h1><small>Student Information System</small></div></div><div class="menu">'+m.map(function(i){return '<a href="#'+i[0]+'" class="'+(cur==i[0]?'on':'')+'">'+i[1]+'</a>'}).join('')+'<a class="out" href="#login" onclick="user=false">Log out</a></div><div class="crumb">Logged in as Kenchi Paul M. Hilario &gt; '+name+'</div><main>'+inner+'</main>'}
+function render(){
+ var h=(location.hash||"#login").slice(1),a=$("#app");
+ if(!user&&h!="login"){go("login");return}
+ if(h=="login"){a.innerHTML='<div class="banner"><div class="crest">RPU</div><div><h1>Riverside Polytechnic University</h1><small>Student Information System</small></div></div><main><div class="box" style="max-width:380px;margin:30px auto"><h3>Student Login</h3><div><label for="sid" style="margin-top:0">Student ID Number</label><input id="sid" autocomplete="off" placeholder="0000-00000-MN-0"><label for="pw">Password</label><input id="pw" type="password"><div class="err" id="err"></div><button class="b" id="go" style="margin-top:4px">Sign in</button><p><a href="#login" id="fp">Forgot your password?</a></p></div></div></main>';
+  $("#go").onclick=login;$("#pw").onkeydown=function(e){if(e.key=="Enter")login()};$("#fp").onclick=function(e){e.preventDefault();$("#err").textContent="A reset link will be sent to your RPU email."};return}
+ if(h=="home"){var nw=N.filter(function(x){return x.n}).length,pd=R.filter(function(r){return r.s=="Pending"}).length;
+  a.innerHTML=page("home","Home",'<h2>Student Home</h2><div class="box"><h3>Student Information</h3><table><tr><td class="k">Name</td><td>HILARIO, KENCHI PAUL M.</td></tr><tr><td class="k">Student No.</td><td>'+ID+'</td></tr><tr><td class="k">Program</td><td>BS Computer Engineering, 3rd Year</td></tr><tr><td class="k">Status</td><td>Regular, officially enrolled</td></tr></table></div><div class="box"><h3>Notice Board</h3><div><b>Today&rsquo;s Notice:</b> Enrollment for the Second Semester opens December 14.<br><br>You have <a href="#announcements">'+nw+' unread announcements</a> and <a href="#requests">'+pd+' pending request(s)</a>.</div></div>');return}
+ if(h=="announcements"){var q=Q.toLowerCase(),L=N.filter(function(x){return x.t.toLowerCase().indexOf(q)>-1});
+  a.innerHTML=page("announcements","Announcements",'<h2>Announcements</h2><p>Search: <input id="q" value="'+Q+'" style="width:220px"></p>'+(L.length?L.map(function(x){var k=N.indexOf(x);return '<div class="ann"><a onclick="tog('+k+')">'+x.t+'</a>'+(x.n?'<span class="new">NEW</span>':'')+'<br><span style="color:var(--mute)">Posted '+x.d+'</span>'+(openN===k?'<p>'+x.b+'</p>':'')+'</div>'}).join(''):'<p>No announcements found.</p>'));
+  var s=$("#q");s.oninput=function(){Q=s.value;var p=s.selectionStart;render();var n=$("#q");n.focus();n.setSelectionRange(p,p)};return}
+ if(h=="academic"){var t=["Class Schedule","Grades","Enrollment Status"],b;
+  if(tab=="Grades")b=T(["Course Code","Course Title","Units","Grade"],G)+'<p>General Weighted Average: <b>1.41</b></p>';
+  else if(tab=="Class Schedule")b=T(["Course","Days","Time","Room"],S);
+  else b='<table><tr><td class="k">Semester</td><td>First Semester, A.Y. 2026-2027</td></tr><tr><td class="k">Status</td><td>Officially enrolled</td></tr><tr><td class="k">Units</td><td>11</td></tr></table>';
+  a.innerHTML=page("academic","Academic Info",'<h2>Academic Information</h2><div class="tabs">'+t.map(function(x){return '<a class="'+(x==tab?'on':'')+'" onclick="tab=\''+x+'\';render()">'+x+'</a>'}).join('')+'</div><div class="tabbody">'+b+'</div>');return}
+ if(h=="new"){a.innerHTML=page("requests","Requests &gt; New Request",'<h2>Submit a New Request</h2><label for="rt" style="margin-top:0">Request Type</label><select id="rt"><option value="">-- choose --</option><option>Certificate of Enrollment</option><option>Certificate of Grades</option><option>Official Transcript</option><option>Good Moral Certificate</option></select><label for="rc">Number of Copies</label><input id="rc" type="number" min="1" max="5" value="1" style="width:80px"><label for="rp">Purpose of Request</label><textarea id="rp" rows="3" placeholder="e.g. For scholarship application"></textarea><div class="err" id="err"></div><button class="b" id="sub">Submit Request</button><button class="g" onclick="go(\'requests\')">Cancel</button>');
+  $("#sub").onclick=function(){var t=$("#rt").value,c=+$("#rc").value,p=$("#rp").value.trim();if(!t||!c||!p){$("#err").textContent="Please fill in all fields before submitting.";return}R.unshift({t:t,c:c,s:"Pending"});msg="Request received. Status: Pending.";go("requests")};return}
+ if(h=="requests"){a.innerHTML=page("requests","Requests",'<h2>My Requests</h2>'+(msg?'<div class="ok">'+msg+'</div>':'')+T(["Document","Copies","Status"],R.map(function(r){return [r.t,r.c,r.s]}))+'<p>Processing takes 3 to 5 working days.</p><button class="b" style="margin-top:0" onclick="msg=\'\';go(\'new\')">New Request</button>');msg="";return}
+ if(h=="profile"){a.innerHTML=page("profile","My Profile",'<h2>My Profile</h2><table><tr><td class="k">Name</td><td>Kenchi Paul M. Hilario</td></tr><tr><td class="k">Student No.</td><td>'+ID+'</td></tr><tr><td class="k">Email</td><td>kenchi.hilario@riversidepoly.edu</td></tr></table>');return}
+ go("home")}
+function tog(k){N[k].n=0;openN=openN===k?null:k;render()}
+function login(){var i=$("#sid").value.trim(),p=$("#pw").value;if(i==ID&&p==PW){user=true;go("home")}else $("#err").textContent="Invalid Student ID or password."}
+window.onhashchange=render;render();
+</script>
+</body>
+</html>
